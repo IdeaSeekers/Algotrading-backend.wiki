@@ -1,0 +1,1 @@
+![](https://github.com/IdeaSeekers/Algotrading-backend/blob/main/pics/high_level_arch.png)
