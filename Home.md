@@ -1,6 +1,7 @@
 # Welcome to the Algotrading project wiki!
 ## Contents
 * [Basic terminology](https://github.com/IdeaSeekers/Algotrading-backend/wiki/Basic-terminology)
+* [High level architecture](https://github.com/IdeaSeekers/Algotrading-backend/wiki/High-level-architecutre)
 
 ## What is it about?
 This project is a service that provides access to certain "agents" who will do all the dirty work on the stock for you. All you have to do is choose a strategy, set the parameters, launch the executor and wait for your pockets to be filled with gold and diamonds.
