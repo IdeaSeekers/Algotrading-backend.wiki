@@ -118,7 +118,10 @@ Response JSON Schema:
       "type": "string"
     },
     "strategy": {
-      "type": "number"
+      "type": "object",
+      "properties": {
+        "id": "number"
+      }
     },
     "balance": {
       "type": "number"
@@ -160,7 +163,10 @@ Request JSON Schema:
       "type": "string"
     },
     "strategy": {
-      "type": "number"
+      "type": "object",
+      "properties": {
+        "id": "number"
+      }
     },
     "initial_balance": {
       "type": "number"
