@@ -109,6 +109,9 @@ Response JSON Schema:
     "balance": {
       "type": "number"
     },
+    "security": {
+      "type": "number"
+    },
     "status": {
       "type": "enum",
       "values": ["running", "paused", "stopped", "unknown"]
@@ -139,11 +142,17 @@ Request JSON Schema:
 {
   "type": "object",
   "properties": {
+    "name": {
+      "type": "string"
+    },
     "strategy": {
       "type": "number"
     },
-    "name": {
-      "type": "string"
+    "initial_balance": {
+      "type": "number"
+    },
+    "security": {
+      "type": "string" // figi
     },
     "parameters": {
       "type": "array",
@@ -273,7 +282,7 @@ Response JSON Schema:
 ### Получить историю совершенных сделок бота:
 Route: `GET /bot/{id}/operations`
 
-Замечание: поле `income` -- доход бота с совершенной сделки, `return` -- доходность бота сразу после совершения сделки.
+Замечание: поле `executed_price` -- цена сделки, `return` -- доходность бота сразу после совершения сделки.
 
 Response JSON Schema:
 ```json
@@ -292,7 +301,7 @@ Response JSON Schema:
           "timestamp": {
             "type": "number"
           },
-          "income": {
+          "executed_price": {
             "type": "number"
           },
           "return": {
