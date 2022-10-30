@@ -14,7 +14,10 @@ Response JSON Schema:
     "strategies": {
       "type": "array",
       "items": {
-        "type": "number"
+        "type": "object",
+        "properties": {
+          "id": "number"
+        }
       }
     }
   }
@@ -42,7 +45,10 @@ Response JSON Schema:
     "parameters": {
       "type": "array",
       "items": {
-        "type": "number"
+        "type": "object",
+        "properties": {
+          "id": "number"
+        }
       }
     }
   }
@@ -90,7 +96,10 @@ Response JSON Schema:
     "strategies": {
       "type": "array",
       "items": {
-        "type": "number"
+        "type": "object",
+        "properties": {
+          "id": "number"
+        }
       }
     }
   }
