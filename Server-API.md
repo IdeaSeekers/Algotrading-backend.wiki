@@ -1,0 +1,306 @@
+### Список id стратегий
+Route: `GET /strategy`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "strategies": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}
+```
+
+### Стратегия по id
+Route: `GET /strategy/{id}`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "enum",
+      "values": ["low", "medium", "high"]
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}
+```
+
+### Гиперпараметр по id
+Route: `GET /parameter/{id}`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enum",
+      "values": ["int", "float"]
+    },
+    "min": {
+      "type": "number",
+      "optional": true
+    },
+    "max": {
+      "type": "number",
+      "optional": true
+    }
+  }
+}
+```
+
+### Список id ботов
+Route: `GET /bot`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "strategies": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}
+```
+
+### Бот по id
+Route: `GET /bot/{id}`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "strategy": {
+      "type": "number"
+    },
+    "balance": {
+      "type": "number"
+    },
+    "status": {
+      "type": "enum",
+      "values": ["running", "paused", "stopped", "unknown"]
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Создать бота
+Route: `POST /bot`
+
+Request JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "strategy": {
+      "type": "number"
+    },
+    "name": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+             "type": "number"
+          },
+          "value": {
+             "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "bot": {
+      "type": "number"
+    }
+  }
+}
+```
+
+### Остановить бота
+Route: `DELETE /bot/{id}`
+
+### Изменить статус бота
+Route: `PUT /bot/{id}`
+
+Request JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "status": {
+       "type": "enum",
+       "values": ["running", "paused"]
+    }
+  }
+}
+```
+
+### Получить кол-во активных ботов (в статусе running) для стратегии:
+Route: `GET /strategy/{id}/active`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "bots": {
+      "type": "number"
+    }
+  }
+}
+```
+
+
+### Получить среднюю доходность по стратегии (по всем активным ботам) за определенный период:
+Route: `GET /strategy/{id}/average_return?timestamp_from=value&timestamp_to=value`
+
+Замечание: в запросе могут быть не специфицированы значения времен, т.е. их может не быть, считать, что это означает крайние возможные позиции во времени. 
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "average_return": {
+      "type": "number"
+    }
+  }
+}
+```
+
+### Получить историю средней доходности по стратегии (по всем активным ботам) для построения графика (можно, например, за каждый день выдавать):
+Route: `GET /strategy/{id}/return_history`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "return_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "number"
+          },
+          "average_return": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Получить доходность по боту за определенный период:
+Route: `GET /bot/{id}/return?timestamp_from=value&timestamp_to=value`
+
+Замечание: в запросе могут быть не специфицированы значения времен, т.е. их может не быть, считать, что это означает крайние возможные позиции во времени. 
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "return": {
+      "type": "number"
+    }
+  }
+}
+```
+
+### Получить историю совершенных сделок бота:
+Route: `GET /bot/{id}/operations`
+
+Замечание: поле `income` -- доход бота с совершенной сделки, `return` -- доходность бота сразу после совершения сделки.
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "enum",
+            "values": ["buy", "sell"]
+          },
+          "timestamp": {
+            "type": "number"
+          },
+          "income": {
+            "type": "number"
+          },
+          "return": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
+```
