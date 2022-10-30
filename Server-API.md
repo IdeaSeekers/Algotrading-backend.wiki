@@ -115,7 +115,7 @@ Response JSON Schema:
       "type": "number"
     },
     "security": {
-      "type": "number"
+      "type": "string"
     },
     "status": {
       "type": "enum",
@@ -157,7 +157,7 @@ Request JSON Schema:
       "type": "number"
     },
     "security": {
-      "type": "string" // figi
+      "type": "string"
     },
     "parameters": {
       "type": "array",
