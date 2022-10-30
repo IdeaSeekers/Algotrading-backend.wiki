@@ -37,7 +37,13 @@
 
 - Создать бота для торговли бумагами `securityFigi` по стратегии `strategyId` и дать ему `initialBalance` рублей. В словаре `parameters` указаны значения дополнительных гиперпараметров: значение параметра по его `id`. Метод возвращает `id` созданного бота
   ```Kotlin
-  createBot(name: String, strategyId: Int, initialBalance: Double, securityFigi: String, parameters: HashMap<Int, Double>): Result<Int>
+  createBot(
+      name: String,
+      strategyId: Int,
+      initialBalance: Double,
+      securityFigi: String,
+      parameters: HashMap<Int, Double>
+  ): Result<Int>
   ```
 
 - Удалить бота
@@ -78,21 +84,37 @@
 
 - Получить среднюю доходность в рублях по стратегии (по всем активным ботам) за определенный период (если граница не указана, то считаем её бесконечной)
   ```Kotlin
-  getStrategyReturnAverage(strategyId: Int, timestamp_from: Instant? = null, timestamp_to: Instant? = null): Result<Double>
+  getStrategyReturnAverage(
+      strategyId: Int,
+      timestamp_from: Instant? = null,
+      timestamp_to: Instant? = null
+  ): Result<Double>
   ```
 
 - Получить историю средней доходности по стратегии (по всем активным ботам). Метки времени в ответе с периодичностью `period`
   ```Kotlin
-  getStrategyReturnHistory(strategyId: Int, period: LocalTime, timestamp_from: Instant? = null, timestamp_to: Instant? = null): 
-      Result<List<backend.common.model.ReturnInfo>>
+  getStrategyReturnHistory(
+      strategyId: Int,
+      period: LocalTime,
+      timestamp_from: Instant? = null,
+      timestamp_to: Instant? = null
+  ): Result<List<backend.common.model.ReturnInfo>>
   ```
 
 - Получить доходность по боту за определенный период
   ```Kotlin
-  getBotReturn(botId: Int, timestamp_from: Instant? = null, timestamp_to: Instant? = null): Result<Double>
+  getBotReturn(
+      botId: Int,
+      timestamp_from: Instant? = null,
+      timestamp_to: Instant? = null
+  ): Result<Double>
   ```
 
 - Получить список совершенных сделок бота за определенный период
   ```Kotlin
-  getBotHistory(botId: Int, timestamp_from: Instant? = null, timestamp_to: Instant? = null): Result<List<backend.common.model.BotOperation>>
+  getBotHistory(
+      botId: Int,
+      timestamp_from: Instant? = null,
+      timestamp_to: Instant? = null
+  ): Result<List<backend.common.model.BotOperation>>
   ```
