@@ -232,7 +232,12 @@ Response JSON Schema:
   "type": "object",
   "properties": {
     "bots": {
-      "type": "number"
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number"
+        }
+      }
     }
   }
 }
