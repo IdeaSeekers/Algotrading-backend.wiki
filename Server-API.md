@@ -234,7 +234,7 @@ Response JSON Schema:
     "bots": {
       "type": "object",
       "properties": {
-        "id": {
+        "count": {
           "type": "number"
         }
       }
