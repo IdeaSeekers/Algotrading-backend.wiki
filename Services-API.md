@@ -14,7 +14,7 @@
   getStrategy(strategyId: Int): Result<backend.common.model.StrategyInfo>
   ```
 
-- Получить количество активных ботов (в статусе running) для стратегии `strategyId`
+- Получить количество активных ботов (в статусе running)
   ```Kotlin
   getRunningBotsCount(uid: StrategyUid): Result<Int>
   ```
