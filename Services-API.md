@@ -9,14 +9,14 @@
   getStrategyIds(): Result<List<Int>>
   ```
 
-- Получить список `id` активных ботов (в статусе running) для стратегии `strategyId`:
+- Получить список `id` ботов
   ```Kotlin
   getStrategy(strategyId: Int): Result<backend.common.model.StrategyInfo>
   ```
 
-- Получить список `id` ботов
+- Получить количество активных ботов (в статусе running) для стратегии `strategyId`
   ```Kotlin
-  getRunningBotIds(uid: StrategyUid): Result<List<BotUid>>
+  getRunningBotsCount(uid: StrategyUid): Result<Int>
   ```
 
 - Получить информацию о гиперпараметре по его `id`. 
