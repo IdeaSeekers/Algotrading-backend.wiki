@@ -14,11 +14,6 @@
   getStrategy(strategyId: Int): Result<backend.common.model.StrategyInfo>
   ```
 
-- Получить количество активных ботов (в статусе running) для стратегии `strategyId`
-  ```Kotlin
-  getRunningBotsCount(strategyId: Int): Result<Int>
-  ```
-
 - Получить информацию о гиперпараметре по его `id`. 
   ```Kotlin
   getHyperParameter(parameterId: Int): Result<backend.common.model.HyperParameterInfo>
