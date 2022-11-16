@@ -93,7 +93,7 @@ Response JSON Schema:
 {
   "type": "object",
   "properties": {
-    "strategies": {
+    "bots": {
       "type": "array",
       "items": {
         "type": "object",
