@@ -72,12 +72,12 @@
 
 - Бот под номером `botId` купил `quantity` ценных бумаг с идентификатором `figi` по цене `price` в момент времени `timestamp`
   ```Kotlin
-  executedBuy(botId: Int, figi: String, quantity: UInt, price: Double, timestamp: Instant)
+  executedBuy(botId: Int, botBalance: Double, figi: String, quantity: UInt, price: Double, timestamp: Instant)
   ```
 
 - Бот под номером `botId` продал `quantity` ценных бумаг с идентификатором `figi` по цене `price` в момент времени `timestamp`
   ```Kotlin
-  executedSell(botUid: Int, figi: String, quantity: UInt, price: Double, timestamp: Instant)
+  executedSell(botUid: Int, botBalance: Double, figi: String, quantity: UInt, price: Double, timestamp: Instant)
   ```
 
 ### Получение статистики
