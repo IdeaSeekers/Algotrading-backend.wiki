@@ -214,6 +214,32 @@ Request JSON Schema:
 }
 ```
 
+### Получить список акций
+Route: `GET /security`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "securities": {
+       "type": "array",
+       "item": {
+          "type": "object",
+          "properties": {
+             "name": {
+               "type": "string"
+             },
+             "id": {
+               "type": "number"
+             }
+           }
+        }
+     }
+  }
+}
+```
+
 ### Получить кол-во активных ботов (в статусе running) для стратегии:
 Route: `GET /strategy/{id}/active`
 
