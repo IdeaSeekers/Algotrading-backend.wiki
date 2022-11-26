@@ -58,6 +58,9 @@ Response JSON Schema:
 ### Гиперпараметр по id
 Route: `GET /parameter/{id}`
 
+- 0 - security id (number!!!)
+- 1 - initial balance
+
 Response JSON Schema:
 ```json
 {
