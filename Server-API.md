@@ -168,9 +168,6 @@ Request JSON Schema:
         "id": "number"
       }
     },
-    "initial_balance": {
-      "type": "number"
-    },
     "security": {
       "type": "string"
     },
