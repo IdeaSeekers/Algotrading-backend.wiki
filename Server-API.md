@@ -120,11 +120,8 @@ Response JSON Schema:
     "name": {
       "type": "string"
     },
-    "strategy": {
-      "type": "object",
-      "properties": {
-        "id": "number"
-      }
+    "strategyId": {
+      "type": "number"
     },
     "balance": {
       "type": "number"
