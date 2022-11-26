@@ -126,9 +126,6 @@ Response JSON Schema:
     "balance": {
       "type": "number"
     },
-    "security": {
-      "type": "string"
-    },
     "status": {
       "type": "enum",
       "values": ["running", "paused", "stopped", "unknown"]
@@ -167,9 +164,6 @@ Request JSON Schema:
       "properties": {
         "id": "number"
       }
-    },
-    "security": {
-      "type": "string"
     },
     "parameters": {
       "type": "array",
