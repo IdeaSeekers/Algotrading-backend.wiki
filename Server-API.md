@@ -3,6 +3,108 @@
 - Слово "доходность" означает прибыль в рублях, относительно начального количества денег у бота
 - Везде, где передаётся валюта, (пока что) имеются ввиду рубли
 
+Про auth: https://ktor.io/docs/jwt.html
+
+1. Авторизированный пользователь везде будет передавать header: `Authorization: Bearer {{auth_token}}`.
+2. Ручки, для которых необходима авторизация будут помечены 🟢 
+
+
+### Регистрация
+Route: `POST /user/signup`
+
+Request JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Вход
+Route: `POST /user/signin`
+
+Request JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string"
+    }
+  }
+}
+```
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "jwt": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Добавить Тинькофф токен 🟢
+Route: `POST /user/token`
+
+Request JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "token": {
+       "type": "string"
+    }
+  }
+}
+```
+
+### Получить Тинькофф токены 🟢
+Route: `GET /user/token`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "tokens": {
+      "type": "array",
+      "item": {
+        "type": "string"
+      }
+    }
+  }
+}
+```
+
+### Получить доступную сумму по токену 🟢
+Route: `GET /user/token/amount?token=<token>`
+
+Response JSON Schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "amount": {
+      "type": "number"
+    }
+  }
+}
+```
+
 ### Список id стратегий
 Route: `GET /strategy`
 
@@ -88,7 +190,7 @@ Response JSON Schema:
 }
 ```
 
-### Список id ботов
+### Список id ботов 🟢
 Route: `GET /bot`
 
 Response JSON Schema:
@@ -109,7 +211,7 @@ Response JSON Schema:
 }
 ```
 
-### Бот по id
+### Бот по id 🟢
 Route: `GET /bot/{id}`
 
 Response JSON Schema:
@@ -148,7 +250,7 @@ Response JSON Schema:
 }
 ```
 
-### Создать бота
+### Создать бота 🟢
 Route: `POST /bot`
 
 Request JSON Schema:
@@ -195,10 +297,10 @@ Response JSON Schema:
 }
 ```
 
-### Остановить бота
+### Остановить бота 🟢
 Route: `DELETE /bot/{id}`
 
-### Изменить статус бота
+### Изменить статус бота 🟢
 Route: `PUT /bot/{id}`
 
 Request JSON Schema:
@@ -240,7 +342,7 @@ Response JSON Schema:
 }
 ```
 
-### Получить кол-во активных ботов (в статусе running) для стратегии:
+### Получить кол-во активных ботов (в статусе running) для стратегии
 Route: `GET /strategy/{id}/active`
 
 Response JSON Schema:
@@ -261,7 +363,7 @@ Response JSON Schema:
 ```
 
 
-### Получить среднюю доходность по стратегии (по всем активным ботам) за определенный период:
+### Получить среднюю доходность по стратегии (по всем активным ботам) за определенный период
 Route: `GET /strategy/{id}/average_return?timestamp_from=value&timestamp_to=value`
 
 Замечание: в запросе могут быть не специфицированы значения времен, т.е. их может не быть, считать, что это означает крайние возможные позиции во времени. 
@@ -278,7 +380,7 @@ Response JSON Schema:
 }
 ```
 
-### Получить историю средней доходности по стратегии (по всем активным ботам) для построения графика (можно, например, за каждый день выдавать):
+### Получить историю средней доходности по стратегии (по всем активным ботам) для построения графика (можно, например, за каждый день выдавать)
 Route: `GET /strategy/{id}/return_history`
 
 Response JSON Schema:
@@ -304,7 +406,7 @@ Response JSON Schema:
 }
 ```
 
-### Получить доходность по боту за определенный период:
+### Получить доходность по боту за определенный период 🟢
 Route: `GET /bot/{id}/return?timestamp_from=value&timestamp_to=value`
 
 Замечание: в запросе могут быть не специфицированы значения времен, т.е. их может не быть, считать, что это означает крайние возможные позиции во времени. 
@@ -321,7 +423,7 @@ Response JSON Schema:
 }
 ```
 
-### Получить историю совершенных сделок бота:
+### Получить историю совершенных сделок бота 🟢
 Route: `GET /bot/{id}/operations`
 
 Замечание: поле `executed_price` -- цена сделки, `return` -- доходность бота сразу после совершения сделки.
