@@ -22,6 +22,9 @@ Request JSON Schema:
     },
     "password": {
       "type": "string"
+    },
+    "tinkoff": {
+      "type": "string"
     }
   }
 }
@@ -52,46 +55,16 @@ Response JSON Schema:
   "properties": {
     "jwt": {
       "type": "string"
+    },
+    "tinkoff": {
+      "type": "string"
     }
   }
 }
 ```
 
-### Добавить Тинькофф токен 🟢
-Route: `POST /user/token`
-
-Request JSON Schema:
-```json
-{
-  "type": "object",
-  "properties": {
-    "token": {
-       "type": "string"
-    }
-  }
-}
-```
-
-### Получить Тинькофф токены 🟢
-Route: `GET /user/token`
-
-Response JSON Schema:
-```json
-{
-  "type": "object",
-  "properties": {
-    "tokens": {
-      "type": "array",
-      "item": {
-        "type": "string"
-      }
-    }
-  }
-}
-```
-
-### Получить доступную сумму по токену 🟢
-Route: `GET /user/token/amount?token=<token>`
+### Получить доступную сумму 🟢
+Route: `GET /user/amount`
 
 Response JSON Schema:
 ```json
